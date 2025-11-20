@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Motivation Board</title>
+
+  <!-- Tailwind CDN for quick styling (beginner-friendly) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- A little default style for the illustration sizing -->
+  <style>
+    #image { max-width: 260px; max-height: 200px; object-fit: contain; }
+  </style>
+
+  <!-- main.js will be loaded with defer so HTML is parsed first -->
+  <script src="main.js" defer></script>
+</head>
+<body id="app" class="h-screen w-screen flex items-center justify-center transition-all duration-700">
+  <div
+    class="bg-white/70 backdrop-blur-lg rounded-2xl shadow-xl p-8 max-w-lg w-[92%] text-center"
+    role="main"
+  >
+    <!-- Illustration -->
+    <img id="image" class="mx-auto mb-6 transition-all duration-700" alt="illustration" />
+
+    <!-- Quote -->
+    <p id="quote" class="text-2xl font-semibold text-gray-800 mb-6"></p>
+
+    <!-- Author (optional) -->
+    <p id="author" class="text-sm text-gray-600 mb-4"></p>
+
+    <!-- Controls -->
+    <div class="flex gap-3 justify-center">
+      <button
+        id="btn"
+        class="px-5 py-2 bg-blue-600 text-white rounded-xl shadow hover:bg-blue-700 transition"
+      >New Inspiration</button>
+
+      <button
+        id="shareBtn"
+        class="px-4 py-2 bg-white border border-gray-200 rounded-xl shadow hover:shadow-md transition"
+      >Share</button>
+    </div>
+
+    <!-- Mood slider -->
+    <div class="mt-6 text-left">
+      <label class="text-gray-700 font-medium">Mood</label>
+      <input id="mood" type="range" min="0" max="4" class="w-full mt-2" />
+      <div class="flex justify-between text-xs text-gray-600 mt-1">
+        <span>Calm</span>
+        <span>Balanced</span>
+        <span>Energetic</span>
+      </div>
+    </div>
+
+    <!-- Small footer -->
+    <div class="mt-6 text-xs text-gray-500">Made with ♥ — Motivation Board</div>
+  </div>
+</body>
+</html>
